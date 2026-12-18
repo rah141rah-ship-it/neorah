@@ -343,3 +343,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #22c5
 .tools-disclaimer{margin:22px 0 0;color:#a9c1cf;font-size:11px;line-height:2.1}
 @media(max-width:700px){.tools-section{padding:58px 5%}.tools-grid{grid-template-columns:1fr}.tools-heading{align-items:flex-start}.tools-heading h2{font-size:27px}.tools-heading p{font-size:11px}.tools-mark{font-size:9px;padding:8px}.tool-card{padding:18px}.tool-card h3{font-size:15px}}
 @media(max-width:380px){.tool-form.two-col{grid-template-columns:1fr}}
+
+
+/* UTM converter panel */
+.utm-card{grid-column:1/-1}
+.utm-converters{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px}
+.utm-converters>form,.utm-converters>.tool-result{min-width:0}
+.utm-converters h4{margin:0 0 12px;color:#75d8e8;font-size:13px}
+.utm-converters>.tool-result{margin-top:0;align-self:stretch}
+.utm-separator{display:none}
+.tool-copy{margin-top:8px;padding:7px 12px;border:1px solid #6bd2e4;border-radius:7px;background:#0a4960;color:#e8fbff;font:11px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+@media(max-width:700px){.utm-converters{grid-template-columns:1fr}.utm-card{grid-column:auto}.utm-converters>.tool-result{margin-top:-5px}}
