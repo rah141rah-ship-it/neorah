@@ -274,3 +274,42 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #22c5
  .contact-section h2{font-size:25px}
  .site-footer{flex-wrap:wrap}
 }
+
+
+/* NEORAH knowledge library */
+.library-section{padding:82px max(5%,calc((100% - 1320px)/2));background:#f3f7fa;color:#102d45}
+.library-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.library-heading h2{font-size:clamp(27px,3vw,39px);margin:9px 0;color:#092b48}
+.library-heading p{margin:0;color:#607587;line-height:2}
+.library-count{display:flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid #d5e4ec;border-radius:14px;background:#fff;white-space:nowrap}
+.library-count strong{font-size:26px;color:#078bb7}
+.library-count span{font-size:12px;color:#607587}
+.library-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.library-search{display:flex;align-items:center;gap:10px;flex:1;max-width:560px;padding:10px 15px;border:1px solid #cfdee7;border-radius:12px;background:#fff}
+.library-search>span{font-size:25px;color:#078bb7}
+.library-search input{width:100%;border:0;outline:0;background:transparent;color:#12344c;font:13px Vazirmatn,Tahoma,sans-serif}
+.library-search kbd{font:10px Vazirmatn,Tahoma,sans-serif;color:#7890a0;white-space:nowrap}
+.library-filters{display:flex;flex-wrap:wrap;gap:7px}
+.library-filter{padding:8px 14px;border:1px solid #d0dfe7;border-radius:30px;background:#fff;color:#36556b;font:11px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.library-filter.active,.library-filter:hover{background:#082c4b;border-color:#082c4b;color:#fff}
+.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.library-card{display:flex;flex-direction:column;min-height:220px;padding:22px;border:1px solid #dce7ed;border-radius:17px;background:#fff;box-shadow:0 7px 22px #0a29430c;transition:transform .2s,box-shadow .2s}
+.library-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #0a294318}
+.library-card-index{font-size:9px;letter-spacing:1.2px;color:#078bb7;font-weight:700}
+.library-card h3{margin:18px 0 7px;font-size:16px;color:#102f49}
+.library-card p{margin:0 0 20px;font-size:12px;line-height:2;color:#64798a}
+.library-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid #edf2f5}
+.library-card-bottom>span{font-size:10px;color:#6b8292}
+.library-card-bottom button{border:0;background:transparent;color:#078bb7;font:600 11px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.library-card-bottom button b{font-size:17px;margin-right:5px}
+.library-empty{padding:25px;text-align:center;color:#6b8292}
+.library-dialog{width:min(680px,calc(100% - 28px));max-height:82vh;padding:0;border:1px solid #b9d1df;border-radius:20px;background:#fff;color:#18364c;box-shadow:0 24px 80px #00182d66}
+.library-dialog::backdrop{background:#03172dcc;backdrop-filter:blur(4px)}
+.library-dialog-inner{position:relative;padding:34px}
+.library-dialog-close{position:absolute;top:15px;left:16px;width:36px;height:36px;border:1px solid #d6e4eb;border-radius:50%;background:#f4f8fa;color:#24465d;font-size:24px;cursor:pointer}
+.library-dialog h2{margin:14px 0 20px;font-size:25px;color:#082c4b}
+.library-dialog-body p,#library-dialog-body p{font-size:14px;line-height:2.2;color:#405b70;margin:0 0 15px}
+.library-note{margin-top:24px;padding:13px 15px;border-right:3px solid #0b9dc2;background:#f0f7fa;color:#61798a;font-size:11px;line-height:2}
+.library-card[hidden]{display:none}
+@media(max-width:900px){.library-controls{align-items:stretch;flex-direction:column}.library-search{max-width:none}.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.library-section{padding:55px 5%}.library-heading{align-items:flex-start}.library-heading h2{font-size:25px}.library-heading p{font-size:12px}.library-count{padding:8px 10px}.library-count strong{font-size:20px}.library-count span{font-size:9px}.library-grid{grid-template-columns:1fr;gap:11px}.library-card{min-height:190px;padding:18px}.library-card h3{font-size:15px}.library-dialog-inner{padding:28px 21px}.library-dialog h2{font-size:20px}}
