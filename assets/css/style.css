@@ -376,3 +376,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #22c5
 .article-card:hover .article-image>img{transform:scale(1.035)}
 .article-image>span{z-index:2;box-shadow:0 3px 12px #00182b35}
 @media(max-width:390px){.article-image>img{min-height:100px}}
+
+/* Illustrated knowledge-file panels */
+.library-visual{margin:0 0 22px;padding:10px;border:1px solid #dce8ee;border-radius:16px;background:#f4f8fa}
+.library-visual img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;border-radius:10px}
+.library-dialog-inner{max-height:min(86vh,900px);overflow-y:auto}
+.library-dialog-body p{line-height:2.1}
