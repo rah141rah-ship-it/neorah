@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=neorah-20261219-10">
+  <link rel="stylesheet" href="assets/css/style.css?v=neorah-20261219-11">
 </head>
 <body>
 <header class="site-header">
@@ -167,6 +167,32 @@
       </form><div class="tool-result" id="unit-result" aria-live="polite">نوع تبدیل را انتخاب و مقدار را وارد کنید.</div>
     </article>
   </div>
+    <article class="tool-card utm-card">
+      <div class="tool-card-head"><span class="tool-number">05</span><div><h3>تبدیل مختصات جغرافیایی و UTM</h3><p>تبدیل دوطرفه بر مبنای WGS84؛ زون و نیم‌کره در خروجی مشخص می‌شود.</p></div></div>
+      <div class="utm-converters">
+        <form id="geo-utm-form" class="tool-form">
+          <h4>جغرافیایی به UTM</h4>
+          <div class="tool-form two-col">
+            <label>عرض جغرافیایی (درجه)<input id="geo-lat" type="text" inputmode="decimal" placeholder="مثلاً 31.206010" required></label>
+            <label>طول جغرافیایی (درجه)<input id="geo-lon" type="text" inputmode="decimal" placeholder="مثلاً 52.607643" required></label>
+          </div>
+          <button type="submit">تبدیل به UTM</button>
+        </form>
+        <div class="tool-result" id="geo-utm-result" aria-live="polite">مختصات UTM و زون محاسبه‌شده اینجا نمایش داده می‌شود.</div>
+        <div class="utm-separator"></div>
+        <form id="utm-geo-form" class="tool-form">
+          <h4>UTM به جغرافیایی</h4>
+          <div class="tool-form two-col">
+            <label>زون (۱ تا ۶۰)<input id="utm-zone" type="number" min="1" max="60" step="1" placeholder="مثلاً 39" required></label>
+            <label>نیم‌کره<select id="utm-hemisphere"><option value="N">شمالی (N)</option><option value="S">جنوبی (S)</option></select></label>
+            <label>مختصات شرقی E (متر)<input id="utm-easting" type="text" inputmode="decimal" placeholder="مثلاً 653153.792" required></label>
+            <label>مختصات شمالی N (متر)<input id="utm-northing" type="text" inputmode="decimal" placeholder="مثلاً 3453546.812" required></label>
+          </div>
+          <button type="submit">تبدیل به جغرافیایی</button>
+        </form>
+        <div class="tool-result" id="utm-geo-result" aria-live="polite">برای تبدیل معکوس، زون و نیم‌کره مختصات مبدأ را دقیق وارد کنید.</div>
+      </div>
+    </article>
   <p class="tools-disclaimer">این ابزارها برای محاسبات هندسی و کنترل اولیه هستند؛ در محاسبات نقشه‌برداری، کنترل دستگاه مختصات، واحد، ترتیب نقاط و دقت داده‌ها ضروری است. خروجی به‌تنهایی جایگزین کنترل نقشه‌بردار یا ضوابط طراحی نیست.</p>
 </section>
 \n<section class="knowledge-section" id="knowledge"><div><span class="eyebrow">NEORAH KNOWLEDGE HUB</span><h2>دانش، تجربه،<br>نگاهی رو به جلو.</h2><p>پایگاه دانش نئوراه به‌تدریج با مقاله‌ها، راهنماها، تحلیل‌ها و تجربه‌های تخصصی تکمیل خواهد شد.</p></div><div class="knowledge-mark">N<span>R</span></div></section>
