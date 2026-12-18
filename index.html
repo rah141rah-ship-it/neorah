@@ -14,7 +14,7 @@
 <body>
 <header class="site-header">
   <div class="social-links" aria-label="شبکه‌های اجتماعی">
-    <a href="#contact" aria-label="تلگرام">◈</a><a href="#contact" aria-label="اینستاگرام">◎</a><a href="#contact" aria-label="ویدئو">▶</a><button class="search-trigger" aria-label="جست‌وجو">⌕</button>
+    <a href="#contact" aria-label="تلگرام">◈</a><a href="#contact" aria-label="اینستاگرام">◎</a><a href="#contact" aria-label="ویدئو">▶</a><button class="search-trigger" aria-label="باز کردن جست‌وجو" aria-expanded="false">⌕</button><form class="site-search" role="search" hidden><label for="site-search-input">جست‌وجو در نئوراه</label><div class="search-row"><input id="site-search-input" type="search" placeholder="مثلاً ایمنی راه، طراحی هندسی..." autocomplete="off"><button type="submit">جست‌وجو</button><button type="button" class="search-close" aria-label="بستن جست‌وجو">×</button></div><p class="search-status" aria-live="polite">عبارت مورد نظر را وارد کنید.</p></form>
   </div>
   <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="منوی اصلی">
@@ -57,13 +57,13 @@
     </aside>
     <div class="latest-main">
       <div class="section-title-row"><div class="section-title"><span></span><h2>جدیدترین مطالب</h2></div><a href="#knowledge">مشاهده همه <span>←</span></a></div>
-      <div class="article-grid">
-        <article class="article-card"><div class="article-image image-bridge"><span>فناوری</span></div><div class="article-info"><h3>کاربرد فناوری‌های نوین در مهندسی راه</h3><small>موضوع پیشنهادی برای انتشار</small></div></article>
-        <article class="article-card"><div class="article-image image-road"><span>مهندسی</span></div><div class="article-info"><h3>راه‌های پایدار و طراحی سازگار با محیط زیست</h3><small>موضوع پیشنهادی برای انتشار</small></div></article>
-        <article class="article-card"><div class="article-image image-law"><span>حقوق</span></div><div class="article-info"><h3>تحلیل قوانین و مسئولیت‌های مرتبط با راه</h3><small>موضوع پیشنهادی برای انتشار</small></div></article>
+      <div class="topic-filters" role="group" aria-label="فیلتر موضوعی"><button class="topic-filter active" data-filter="all" type="button">همه موضوعات</button><button class="topic-filter" data-filter="engineering" type="button">مهندسی راه</button><button class="topic-filter" data-filter="safety" type="button">ایمنی</button><button class="topic-filter" data-filter="law" type="button">حقوق راه</button></div><div class="article-grid">
+        <article class="article-card" data-category="engineering"><div class="article-image image-bridge"><span>مهندسی راه</span></div><div class="article-info"><h3>طراحی هندسی و شناخت اجزای راه</h3><small>پرونده موضوعی · در حال تکمیل</small></div></article>
+        <article class="article-card" data-category="safety"><div class="article-image image-road"><span>ایمنی</span></div><div class="article-info"><h3>ایمنی راه و مدیریت نقاط پرخطر</h3><small>پرونده موضوعی · در حال تکمیل</small></div></article>
+        <article class="article-card" data-category="law"><div class="article-image image-law"><span>حقوق راه</span></div><div class="article-info"><h3>قوانین، حریم و مسئولیت‌های راه</h3><small>پرونده موضوعی · در حال تکمیل</small></div></article>
       </div>
     </div>
-    <a class="future-card" id="gallery" href="#vision"><span>با نئوراه،</span><b>راه آینده را بسازیم...</b><i></i></a>
+    <a class="future-card" id="gallery" href="#founder"><span>با نئوراه،</span><b>راه آینده را بسازیم...</b><i></i></a>
   </div>
 </section>
 <section class="fields-strip" id="fields"><div class="section-heading"><span>قلمرو نئوراه</span><h2>دانش‌هایی که مسیر را تغییر می‌دهند</h2></div><div class="field-pills"><a href="#knowledge">مهندسی و طراحی راه</a><a href="#knowledge">ایمنی و حمل‌ونقل</a><a href="#knowledge">فناوری و هوش مصنوعی</a><a href="#knowledge">حقوق و مقررات</a><a href="#knowledge">هنر و ایده‌پردازی</a></div></section>
@@ -82,7 +82,7 @@
   <div class="founder-index" aria-hidden="true">01</div>
 </section>
 <section class="knowledge-section" id="knowledge"><div><span class="eyebrow">NEORAH KNOWLEDGE HUB</span><h2>دانش، تجربه،<br>نگاهی رو به جلو.</h2><p>پایگاه دانش نئوراه به‌تدریج با مقاله‌ها، راهنماها، تحلیل‌ها و تجربه‌های تخصصی تکمیل خواهد شد.</p></div><div class="knowledge-mark">N<span>R</span></div></section>
-<section class="contact-section" id="about"><div><span class="eyebrow">ABOUT NEORAH</span><h2>نئوراه؛ فراتر از یک مسیر</h2><p>یک بستر مستقل برای پیوند دانش مهندسی، ایمنی، فناوری، حقوق و خلاقیت در دنیای راه و حمل‌ونقل.</p></div><a href="mailto:hello@neorah.ir" id="contact">ارتباط با نئوراه <span>↗</span></a></section>
+<section class="contact-section" id="about"><div><span class="eyebrow">ABOUT NEORAH</span><h2>نئوراه؛ فراتر از یک مسیر</h2><p>یک بستر مستقل برای پیوند دانش مهندسی، ایمنی، فناوری، حقوق و خلاقیت در دنیای راه و حمل‌ونقل.</p></div><a href="#home" id="contact">بازگشت به ابتدای صفحه <span>↑</span></a></section>
 </main>
 <footer class="site-footer"><a class="footer-brand" href="#home">NEORAH <span>نئوراه</span></a><p>نگرشی نو و مدرن به جاده</p><small>© <span id="year"></span> NEORAH — تمامی حقوق محفوظ است.</small></footer>
 <script src="assets/js/main.js"></script>
