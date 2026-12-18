@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="t d">
+<title id="t">تصویر مفهومی تجربه میدانی در راه</title><desc id="d">پل جاده‌ای در چشم‌انداز کوهستانی با خطوط فیروزه‌ای و سرمه‌ای</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b2947"/><stop offset="1" stop-color="#167b9c"/></linearGradient><linearGradient id="road" x2="1" y2="1"><stop stop-color="#263d52"/><stop offset="1" stop-color="#071a2d"/></linearGradient><linearGradient id="glow"><stop stop-color="#30d5e8"/><stop offset="1" stop-color="#83f0d2"/></linearGradient></defs>
+<rect width="900" height="1100" fill="url(#sky)"/>
+<circle cx="690" cy="210" r="115" fill="#a3eff0" opacity=".14"/>
+<path d="M0 530 170 340 290 470 445 270 650 500 780 360 900 500V760H0Z" fill="#0b3858"/>
+<path d="M0 650 210 465 355 610 530 410 760 635 900 500V850H0Z" fill="#14516d" opacity=".9"/>
+<path d="M0 710Q240 650 450 720T900 680V1100H0Z" fill="#09253d"/>
+<path d="M-50 840Q230 735 440 795T950 770" fill="none" stroke="#38c9d7" stroke-width="18" opacity=".45"/>
+<path d="M-40 870Q220 760 440 820T940 800" fill="none" stroke="#d8f8f2" stroke-width="5" stroke-dasharray="24 22" opacity=".8"/>
+<path d="M0 610H900" stroke="#75e4e6" stroke-width="3" opacity=".22"/>
+<g fill="none" stroke="#7ee8e7" stroke-width="12" opacity=".85"><path d="M80 610V730M820 610V730M80 610Q450 520 820 610"/><path d="M80 610 220 690 360 610 500 690 640 610 820 690" stroke-width="5" opacity=".55"/></g>
+<g transform="translate(560 545)"><circle cx="0" cy="0" r="34" fill="#d9e8e8"/><path d="M-38 42Q0 22 38 42L55 180H-55Z" fill="#14b9b7"/><path d="M-38 48 38 48 28 92H-28Z" fill="#e8f7ed"/><path d="M-20 180 -30 280M20 180 34 280" stroke="#d5e6e8" stroke-width="20" stroke-linecap="round"/><path d="M-38 65 -85 150M38 65 80 140" stroke="#d5e6e8" stroke-width="16" stroke-linecap="round"/><path d="M-40 42Q0 18 40 42" stroke="#f2c95e" stroke-width="8" fill="none"/></g>
+<g fill="#c6f5f2" opacity=".8"><circle cx="140" cy="170" r="4"/><circle cx="250" cy="250" r="3"/><circle cx="790" cy="330" r="4"/><circle cx="95" cy="390" r="3"/></g>
+<path d="M0 1010Q230 930 450 990T900 970V1100H0Z" fill="#061b32" opacity=".65"/>
+</svg>
