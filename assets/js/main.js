@@ -95,3 +95,56 @@ document.querySelectorAll("[data-library-open]").forEach(button=>button.addEvent
 document.querySelector(".library-dialog-close")?.addEventListener("click",()=>libraryDialog?.close());
 libraryDialog?.addEventListener("click",event=>{if(event.target===libraryDialog)libraryDialog.close();});
 filterLibrary();
+
+
+// NEORAH engineering calculators
+const toNumber=value=>{
+  const normalized=String(value??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٬،]/g,",").replace(/,/g,"").trim();
+  if(!normalized)return NaN;
+  return Number(normalized);
+};
+const fmt=(value,digits=3)=>new Intl.NumberFormat("fa-IR",{maximumFractionDigits:digits}).format(value);
+const showResult=(id,html)=>{const node=document.getElementById(id);if(node)node.innerHTML=html;};
+document.querySelector("#slope-form")?.addEventListener("submit",event=>{
+  event.preventDefault();
+  const rise=toNumber(document.querySelector("#slope-rise").value),run=toNumber(document.querySelector("#slope-run").value);
+  if(!Number.isFinite(rise)||!Number.isFinite(run)||run<=0){showResult("slope-result","<strong>ورودی نامعتبر</strong><br>اعداد معتبر وارد کنید و طول افقی باید بیشتر از صفر باشد.");return;}
+  const percent=rise/run*100,angle=Math.atan(rise/run)*180/Math.PI;
+  showResult("slope-result",`<strong>شیب طولی: ${fmt(percent,3)}٪</strong><br>زاویه شیب: ${fmt(angle,3)} درجه<br>نسبت قائم به افقی: ۱ به ${fmt(run/Math.abs(rise||1),2)} ${rise===0?"(مسیر بدون شیب)":""}`);
+});
+document.querySelector("#distance-form")?.addEventListener("submit",event=>{
+  event.preventDefault();
+  const e1=toNumber(document.querySelector("#point1-e").value),n1=toNumber(document.querySelector("#point1-n").value),e2=toNumber(document.querySelector("#point2-e").value),n2=toNumber(document.querySelector("#point2-n").value);
+  if(![e1,n1,e2,n2].every(Number.isFinite)){showResult("distance-result","<strong>مختصات نامعتبر است.</strong>");return;}
+  const de=e2-e1,dn=n2-n1,distance=Math.hypot(de,dn);
+  if(distance===0){showResult("distance-result","دو نقطه یکسان هستند؛ فاصله و آزیموت تعریف نمی‌شود.");return;}
+  const azimuth=(Math.atan2(de,dn)*180/Math.PI+360)%360;
+  showResult("distance-result",`<strong>فاصله افقی: ${fmt(distance,3)} متر</strong><br>آزیموت از نقطه اول به دوم: ${fmt(azimuth,4)}°<br>ΔE: ${fmt(de,3)} متر | ΔN: ${fmt(dn,3)} متر`);
+});
+document.querySelector("#area-form")?.addEventListener("submit",event=>{
+  event.preventDefault();
+  const lines=document.querySelector("#area-points").value.trim().split(/\n+/).map(line=>line.trim()).filter(Boolean);
+  const points=lines.map(line=>line.split(/[;\s,]+/).filter(Boolean).map(toNumber));
+  if(points.length<3||points.some(pair=>pair.length!==2||!pair.every(Number.isFinite))){showResult("area-result","<strong>داده نامعتبر است.</strong><br>حداقل سه سطر با دو عدد E و N در هر سطر وارد کنید.");return;}
+  const origin=points[0],local=points.map(([e,n])=>[e-origin[0],n-origin[1]]);
+  let twiceArea=0;
+  for(let i=0;i<local.length;i++){const a=local[i],b=local[(i+1)%local.length];twiceArea+=a[0]*b[1]-b[0]*a[1];}
+  const area=Math.abs(twiceArea)/2;
+  if(area===0){showResult("area-result","<strong>مساحت صفر است.</strong><br>ترتیب یا مختصات رأس‌ها را بررسی کنید.");return;}
+  showResult("area-result",`<strong>مساحت: ${fmt(area,3)} مترمربع</strong><br>معادل ${fmt(area/10000,5)} هکتار<br>تعداد رأس‌های محاسبه‌شده: ${fmt(points.length,0)}`);
+});
+const conversions={
+ "m-ft":{factor:3.280839895,unit:"فوت"},"ft-m":{factor:0.3048,unit:"متر"},
+ "km-m":{factor:1000,unit:"متر"},"m-km":{factor:0.001,unit:"کیلومتر"},
+ "m2-ha":{factor:0.0001,unit:"هکتار"},"ha-m2":{factor:10000,unit:"مترمربع"},
+ "pct-deg":{convert:v=>Math.atan(v/100)*180/Math.PI,unit:"درجه"},
+ "deg-pct":{convert:v=>Math.tan(v*Math.PI/180)*100,unit:"درصد"}
+};
+document.querySelector("#unit-form")?.addEventListener("submit",event=>{
+  event.preventDefault();
+  const value=toNumber(document.querySelector("#unit-value").value),key=document.querySelector("#unit-conversion").value,conversion=conversions[key];
+  if(!Number.isFinite(value)||!conversion){showResult("unit-result","<strong>مقدار ورودی معتبر نیست.</strong>");return;}
+  const result=conversion.convert?conversion.convert(value):value*conversion.factor;
+  if(!Number.isFinite(result)){showResult("unit-result","نتیجه قابل محاسبه نیست؛ ورودی را بررسی کنید.");return;}
+  showResult("unit-result",`<strong>نتیجه: ${fmt(result,6)} ${conversion.unit}</strong>`);
+});
