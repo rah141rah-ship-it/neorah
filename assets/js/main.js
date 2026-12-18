@@ -1,15 +1,1 @@
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
-if (toggle && nav) {
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  }));
-}
-const year = document.querySelector("#year");
-if (year) year.textContent = new Date().getFullYear();
+const toggle=document.querySelector(".menu-toggle");const nav=document.querySelector(".main-nav");if(toggle&&nav){toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"بستن منو":"باز کردن منو")});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")}))}const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();const search=document.querySelector(".search-trigger");if(search)search.addEventListener("click",()=>{const q=prompt("عبارت مورد جست‌وجو را وارد کنید:");if(q){const target=[...document.querySelectorAll("h1,h2,h3,p,a")].find(el=>el.textContent.includes(q));if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.classList.add("search-found");setTimeout(()=>target.classList.remove("search-found"),1800)}else alert("موردی با این عبارت در محتوای فعلی صفحه پیدا نشد.")}});
