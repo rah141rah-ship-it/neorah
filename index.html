@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=neorah-20261219-12">
+  <link rel="stylesheet" href="assets/css/style.css?v=neorah-20261219-13">
 </head>
 <body>
 <header class="site-header">
@@ -191,6 +191,41 @@
           <button type="submit">تبدیل به جغرافیایی</button>
         </form>
         <div class="tool-result" id="utm-geo-result" aria-live="polite">برای تبدیل معکوس، زون و نیم‌کره مختصات مبدأ را دقیق وارد کنید.</div>
+      </div>
+    </article>
+    <article class="tool-card earthwork-card">
+      <div class="tool-card-head"><span class="tool-number">06</span><div><h3>محاسبه حجم عملیات خاکی</h3><p>محاسبه جداگانه خاکبرداری و خاکریزی از مساحت مقاطع متوالی</p></div></div>
+      <div class="earthwork-layout">
+        <section class="earthwork-panel">
+          <h4>محاسبه چند مقطع — روش مساحت متوسط</h4>
+          <p>در هر سطر به ترتیب: کیلومتراژ (متر)، مساحت خاکبرداری (مترمربع)، مساحت خاکریزی (مترمربع). برای مقطع فاقد خاکبرداری یا خاکریزی، عدد صفر وارد کنید.</p>
+          <form id="earthwork-series-form" class="tool-form">
+            <label>اطلاعات مقاطع متوالی<textarea id="earthwork-sections" rows="7" placeholder="0, 12.5, 0
+20, 15.2, 0
+40, 8.4, 2.1
+60, 0, 9.6" required></textarea></label>
+            <button type="submit">محاسبه حجم کل و جدول مقاطع</button>
+          </form>
+          <div class="tool-result" id="earthwork-series-result" aria-live="polite">حداقل دو مقطع با کیلومتراژ افزایشی وارد کنید.</div>
+          <div class="earthwork-table-wrap" id="earthwork-table-wrap" hidden></div>
+        </section>
+        <section class="earthwork-panel">
+          <h4>محاسبه دقیق‌تر یک بازه — روش منشوری</h4>
+          <p>برای هر نوع عملیات، مساحت ابتدا، مقطع میانی واقعی و انتهای بازه را وارد کنید. فاصله، بین دو مقطع انتهایی است.</p>
+          <form id="earthwork-prismoid-form" class="tool-form">
+            <label>فاصله دو مقطع انتهایی (متر)<input id="prism-length" type="text" inputmode="decimal" placeholder="مثلاً 20" required></label>
+            <div class="tool-form two-col">
+              <label>خاکبرداری ابتدا A₁<input id="cut-a1" type="text" inputmode="decimal" placeholder="مترمربع" required></label>
+              <label>خاکبرداری میانی Aₘ<input id="cut-am" type="text" inputmode="decimal" placeholder="مترمربع" required></label>
+              <label>خاکبرداری انتها A₂<input id="cut-a2" type="text" inputmode="decimal" placeholder="مترمربع" required></label>
+              <label>خاکریزی ابتدا A₁<input id="fill-a1" type="text" inputmode="decimal" placeholder="مترمربع" required></label>
+              <label>خاکریزی میانی Aₘ<input id="fill-am" type="text" inputmode="decimal" placeholder="مترمربع" required></label>
+              <label>خاکریزی انتها A₂<input id="fill-a2" type="text" inputmode="decimal" placeholder="مترمربع" required></label>
+            </div>
+            <button type="submit">محاسبه حجم منشوری</button>
+          </form>
+          <div class="tool-result" id="earthwork-prismoid-result" aria-live="polite">حجم خاکبرداری و خاکریزی به‌صورت جداگانه محاسبه می‌شود.</div>
+        </section>
       </div>
     </article>
   <p class="tools-disclaimer">این ابزارها برای محاسبات هندسی و کنترل اولیه هستند؛ در محاسبات نقشه‌برداری، کنترل دستگاه مختصات، واحد، ترتیب نقاط و دقت داده‌ها ضروری است. خروجی به‌تنهایی جایگزین کنترل نقشه‌بردار یا ضوابط طراحی نیست. روش تبدیل بر پایه راهنمای EPSG / IOGP است (<a href="https://www.iogp.org/wp-content/uploads/2019/09/373-07-02.pdf" target="_blank" rel="noopener noreferrer">راهنمای محاسبات تصویر Transverse Mercator</a>).</p>
