@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=neorah-20261219-8">
+  <link rel="stylesheet" href="assets/css/style.css?v=neorah-20261219-9">
 </head>
 <body>
 <header class="site-header">
@@ -18,7 +18,7 @@
   </div>
   <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="main-nav" aria-label="منوی اصلی">
-    <a class="active" href="#home">خانه</a><a href="#articles">مقالات</a><a href="#fields">حوزه‌ها</a><a href="#gallery">گالری</a><a href="#founder">تجربه میدانی</a><a href="#library">کتابخانه</a><a href="#knowledge">پایگاه دانش</a><a href="#contact">تماس با ما</a>
+    <a class="active" href="#home">خانه</a><a href="#articles">مقالات</a><a href="#fields">حوزه‌ها</a><a href="#gallery">گالری</a><a href="#founder">تجربه میدانی</a><a href="#library">کتابخانه</a><a href="#tools">ابزارها</a><a href="#knowledge">پایگاه دانش</a><a href="#contact">تماس با ما</a>
   </nav>
   <a class="brand" href="#home" aria-label="نئوراه، صفحه اصلی">
     <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -123,7 +123,53 @@
   <dialog class="library-dialog" id="library-dialog" aria-labelledby="library-dialog-title"><div class="library-dialog-inner"><button class="library-dialog-close" type="button" aria-label="بستن">×</button><span class="eyebrow">NEORAH KNOWLEDGE FILE</span><h2 id="library-dialog-title"></h2><div id="library-dialog-body"></div><p class="library-note">این پرونده آموزشی و مقدماتی است. برای تصمیم‌گیری اجرایی یا حقوقی، آخرین ضوابط و اسناد رسمی مرتبط باید بررسی شوند.</p></div></dialog>
 </section>
 
-<section class="knowledge-section" id="knowledge"><div><span class="eyebrow">NEORAH KNOWLEDGE HUB</span><h2>دانش، تجربه،<br>نگاهی رو به جلو.</h2><p>پایگاه دانش نئوراه به‌تدریج با مقاله‌ها، راهنماها، تحلیل‌ها و تجربه‌های تخصصی تکمیل خواهد شد.</p></div><div class="knowledge-mark">N<span>R</span></div></section>
+
+<section class="tools-section" id="tools">
+  <div class="tools-heading"><div><span class="eyebrow">NEORAH ENGINEERING TOOLS</span><h2>ابزارهای مهندسی راه</h2><p>محاسبات سریع و کاربردی برای بررسی‌های اولیه، برداشت و تحلیل داده‌های هندسی.</p></div><span class="tools-mark">NR / 01</span></div>
+  <div class="tools-grid">
+    <article class="tool-card">
+      <div class="tool-card-head"><span class="tool-number">01</span><div><h3>محاسبه شیب طولی</h3><p>درصد شیب و زاویه مسیر از اختلاف ارتفاع و طول افقی</p></div></div>
+      <form id="slope-form" class="tool-form">
+        <label>اختلاف ارتفاع (متر)<input id="slope-rise" type="text" inputmode="decimal" placeholder="مثلاً 12.5" required></label>
+        <label>طول افقی (متر)<input id="slope-run" type="text" inputmode="decimal" placeholder="مثلاً 250" required></label>
+        <button type="submit">محاسبه شیب</button>
+      </form><div class="tool-result" id="slope-result" aria-live="polite">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-card-head"><span class="tool-number">02</span><div><h3>فاصله و آزیموت دو نقطه</h3><p>بر پایه مختصات مسطح شرقی (E) و شمالی (N)</p></div></div>
+      <form id="distance-form" class="tool-form two-col">
+        <label>نقطه اول – E<input id="point1-e" type="text" inputmode="decimal" placeholder="E1" required></label>
+        <label>نقطه اول – N<input id="point1-n" type="text" inputmode="decimal" placeholder="N1" required></label>
+        <label>نقطه دوم – E<input id="point2-e" type="text" inputmode="decimal" placeholder="E2" required></label>
+        <label>نقطه دوم – N<input id="point2-n" type="text" inputmode="decimal" placeholder="N2" required></label>
+        <button type="submit">محاسبه فاصله و آزیموت</button>
+      </form><div class="tool-result" id="distance-result" aria-live="polite">آزیموت از شمال و در جهت ساعت‌گرد محاسبه می‌شود.</div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-card-head"><span class="tool-number">03</span><div><h3>مساحت چندضلعی از مختصات</h3><p>روش مختصاتی (Shoelace) برای نقاط به ترتیب پیرامون زمین</p></div></div>
+      <form id="area-form" class="tool-form">
+        <label>مختصات هر رأس در یک سطر (E,N)<textarea id="area-points" rows="5" placeholder="مثال:
+0, 0
+40, 0
+46, 30
+5, 28" required></textarea></label>
+        <button type="submit">محاسبه مساحت</button>
+      </form><div class="tool-result" id="area-result" aria-live="polite">حداقل سه رأس لازم است؛ نقاط را به ترتیب دور مرز وارد کنید.</div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-card-head"><span class="tool-number">04</span><div><h3>تبدیل واحدهای مهندسی</h3><p>تبدیل سریع طول، مساحت و شیب</p></div></div>
+      <form id="unit-form" class="tool-form">
+        <label>مقدار<input id="unit-value" type="text" inputmode="decimal" placeholder="مقدار ورودی" required></label>
+        <label>نوع تبدیل<select id="unit-conversion">
+          <option value="m-ft">متر به فوت</option><option value="ft-m">فوت به متر</option><option value="km-m">کیلومتر به متر</option><option value="m-km">متر به کیلومتر</option><option value="m2-ha">مترمربع به هکتار</option><option value="ha-m2">هکتار به مترمربع</option><option value="pct-deg">درصد شیب به درجه</option><option value="deg-pct">درجه به درصد شیب</option>
+        </select></label>
+        <button type="submit">تبدیل واحد</button>
+      </form><div class="tool-result" id="unit-result" aria-live="polite">نوع تبدیل را انتخاب و مقدار را وارد کنید.</div>
+    </article>
+  </div>
+  <p class="tools-disclaimer">این ابزارها برای محاسبات هندسی و کنترل اولیه هستند؛ در محاسبات نقشه‌برداری، کنترل دستگاه مختصات، واحد، ترتیب نقاط و دقت داده‌ها ضروری است. خروجی به‌تنهایی جایگزین کنترل نقشه‌بردار یا ضوابط طراحی نیست.</p>
+</section>
+\n<section class="knowledge-section" id="knowledge"><div><span class="eyebrow">NEORAH KNOWLEDGE HUB</span><h2>دانش، تجربه،<br>نگاهی رو به جلو.</h2><p>پایگاه دانش نئوراه به‌تدریج با مقاله‌ها، راهنماها، تحلیل‌ها و تجربه‌های تخصصی تکمیل خواهد شد.</p></div><div class="knowledge-mark">N<span>R</span></div></section>
 <section class="contact-section" id="about"><div><span class="eyebrow">ABOUT NEORAH</span><h2>نئوراه؛ فراتر از یک مسیر</h2><p>راه‌های ارتباطی و امکان مشارکت در تولید محتوای تخصصی، در نسخه‌های بعدی نئوراه به این بخش افزوده خواهد شد.</p></div><a href="#home" id="contact">بازگشت به ابتدای صفحه <span>↑</span></a></section>
 </main>
 <footer class="site-footer"><a class="footer-brand" href="#home">NEORAH <span>نئوراه</span></a><p>نگرشی نو و مدرن به جاده</p><small>© <span id="year"></span> NEORAH — تمامی حقوق محفوظ است.</small></footer>
