@@ -49,3 +49,9 @@
 .image-law:before{content:"§";position:absolute;inset:0;display:grid;place-items:center;color:#ffffffbd;font:900 90px Georgia}
 .future-card{background-image:linear-gradient(0deg,#06213ddd,#06213d33),repeating-linear-gradient(135deg,#16476a 0 2px,#0b2947 2px 34px)!important}
 @media(max-width:760px){.site-search{left:3.5%;right:3.5%;width:auto;top:calc(100% + 5px)}.topic-filters{gap:6px}.topic-filter{font-size:10px;padding:5px 10px}}
+
+/* Offline-first hero artwork: a stylized road corridor drawn in CSS */
+.hero-photo{background-image:radial-gradient(ellipse at 70% 22%,#4c91a5 0%,transparent 34%),linear-gradient(180deg,#193c59 0%,#517b8a 46%,#d1c9ad 47%,#526e75 100%);background-size:cover;background-position:center}
+.hero-photo:before{content:"";position:absolute;left:50%;bottom:-2%;width:min(72%,900px);height:78%;transform:translateX(-50%);clip-path:polygon(47.8% 0,52.2% 0,100% 100%,0 100%);background:linear-gradient(90deg,#263a48 0%,#52606a 48%,#263a48 100%);filter:drop-shadow(0 0 30px #00172c88)}
+.hero-photo:after{content:"";position:absolute;left:calc(50% - 3px);bottom:0;width:6px;height:76%;background:repeating-linear-gradient(to bottom,#f4f3d9 0 25px,transparent 25px 52px);transform:perspective(220px) rotateX(8deg);transform-origin:bottom;opacity:.85}
+@media(max-width:760px){.hero-photo:before{width:105%;height:68%;bottom:0}.hero-photo:after{height:65%;width:4px;left:calc(50% - 2px)}.social-links{display:flex;position:absolute;left:4%;top:17px;gap:0}.social-links a{display:none}.search-trigger{font-size:27px;padding:4px 8px}}
