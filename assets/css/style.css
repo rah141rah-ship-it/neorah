@@ -179,3 +179,98 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #22c5
  .brand-mark.large{width:72px}
  .hero-wordmark{font-size:42px}
 }
+
+
+/* NEORAH visual redesign v5 — restore the original scenic artwork and establish a stronger editorial identity */
+.hero{height:min(790px,88vh);min-height:690px;background:#071b30}
+.hero-photo{background-image:url("../images/neorah-road-hero.svg?v=20261219-5")!important;background-size:cover!important;background-position:center 55%!important;filter:none!important;transform:scale(1.015)}
+.hero-photo:before,.hero-photo:after{content:none!important;display:none!important}
+.hero-shade{background:linear-gradient(90deg,rgba(3,17,32,.88) 0%,rgba(4,23,42,.66) 36%,rgba(4,23,42,.12) 76%),linear-gradient(0deg,#04172bef 0%,transparent 34%,rgba(4,18,33,.36) 100%)}
+.hero:after{width:55%;background:radial-gradient(ellipse at 30% 45%,#00b9ec35,transparent 70%)}
+.network{opacity:.34}
+.hero-content{top:145px;left:5%;width:48%;max-width:760px}
+.hero-identity{text-align:center}
+.hero-wordmark{font-size:clamp(66px,8vw,108px);letter-spacing:3px}
+.hero-persian{font-size:43px;color:#e8f7ff}
+.hero-identity h1{font-size:clamp(25px,2.4vw,36px);font-weight:800;text-shadow:0 3px 20px #001326}
+.hero-identity p{font-size:16px;line-height:2.2;color:#e4f2f8}
+.hero-button{padding:13px 36px;border:1px solid #70ddff;background:linear-gradient(110deg,#087ebd,#08b9d7);box-shadow:0 12px 35px #00a9df44}
+.hero-slogan{font-size:30px;color:#fff;text-shadow:0 4px 20px #001326}
+.hero-bottom{bottom:22px;gap:14px}
+.domain-card{height:120px;border:1px solid #72dfff75;border-radius:17px;background:linear-gradient(145deg,#082b48df,#06182fef);box-shadow:0 14px 35px #00101e77;backdrop-filter:blur(14px)}
+.domain-card:hover{border-color:#9ceeff;background:linear-gradient(145deg,#0d5272,#082844);transform:translateY(-7px)}
+.domain-icon{color:#54d9ff}
+.latest-section{padding:58px 4%;background:linear-gradient(180deg,#edf4f8 0%,#f8fafc 100%)}
+.latest-layout{gap:26px;align-items:stretch}
+.vision-card{border-radius:20px;padding:28px;background:linear-gradient(145deg,#0b3152,#06182d);box-shadow:0 18px 42px #082a451c;border:1px solid #1b5876}
+.vision-heading{font-size:23px}
+.vision-card p{font-size:15px;line-height:2.15}
+.latest-main{padding:4px 0}
+.section-title h2{font-size:27px;font-weight:800;color:#092b48}
+.section-title>span{width:5px;height:31px;border-radius:8px;background:linear-gradient(#12c4e9,#087cc4)}
+.topic-filters{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0 18px}
+.topic-filter{border:1px solid #c9dbe6;border-radius:30px;background:#fff;color:#29465b;padding:7px 17px;font:500 12px Vazirmatn,Tahoma,sans-serif;cursor:pointer;transition:.2s}
+.topic-filter.active,.topic-filter:hover{background:#082c4b;border-color:#082c4b;color:#fff;box-shadow:0 6px 16px #082c4b22}
+.article-grid{gap:17px}
+.article-card{border:1px solid #dce7ed;border-radius:17px;box-shadow:0 8px 26px #0a294315;transition:transform .25s,box-shadow .25s}
+.article-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px #0a294326}
+.article-image{height:155px}
+.article-image span{top:13px;right:13px;padding:5px 14px;border:1px solid #ffffff66;background:#087fbddd;backdrop-filter:blur(8px)}
+.article-info{padding:15px 16px 17px}
+.article-info h3{font-size:14px;line-height:1.9;color:#102d45}
+.article-info small{font-size:10px}
+.future-card{border-radius:20px;box-shadow:0 15px 35px #092b4728;min-height:280px;padding-top:76px;font-size:21px}
+.fields-strip{padding:82px 5%;background:linear-gradient(130deg,#061a30,#0c3b5b);color:#fff;position:relative;overflow:hidden}
+.fields-strip:before{content:"";position:absolute;width:480px;height:480px;border:1px solid #6be0ff22;border-radius:50%;right:-150px;top:-250px;box-shadow:0 0 0 35px #6be0ff08,0 0 0 75px #6be0ff06}
+.section-heading>span{color:#62dafa}
+.section-heading h2{font-size:clamp(25px,3vw,36px);color:#fff}
+.field-pills{position:relative}
+.field-pills a{border:1px solid #6dcbe66b;background:#ffffff0b;color:#e9f8ff;padding:11px 24px;border-radius:9px;backdrop-filter:blur(6px)}
+.field-pills a:hover{background:#0b9ac7;border-color:#50d9ff;color:#fff}
+.knowledge-section{padding:100px 10%;background:radial-gradient(ellipse at 78% 30%,#126083 0%,transparent 34%),linear-gradient(115deg,#04172b,#0a3554 68%,#08243d);position:relative}
+.knowledge-section h2{font-size:clamp(38px,5vw,58px);line-height:1.45}
+.knowledge-section .eyebrow,.contact-section .eyebrow{color:#55d5f3}
+.knowledge-mark{font-size:220px;color:#ffffff10}
+.contact-section{padding:72px 8%;background:#e7f0f5}
+.contact-section h2{font-size:32px;color:#0a2b47}
+.contact-section>a{background:linear-gradient(100deg,#087bb7,#08a9ca);box-shadow:0 8px 22px #087bb733}
+.site-footer{padding:30px 7%;background:#031222;border-top:1px solid #1c526b}
+.footer-brand{color:#fff}
+@media(max-width:900px){
+ .hero{min-height:760px;height:auto}
+ .hero-photo{background-position:58% center!important}
+ .hero-content{top:125px;left:3%;width:65%}
+ .hero-bottom{gap:9px}
+ .domain-card{height:104px}
+ .latest-section{padding:38px 4%}
+ .article-image{height:135px}
+}
+@media(max-width:620px){
+ .hero{min-height:760px}
+ .hero-photo{background-position:60% center!important}
+ .hero-shade{background:linear-gradient(90deg,#04172bdc,#04172b88),linear-gradient(0deg,#03172df7 0%,transparent 72%)}
+ .hero-content{top:115px;left:4%;width:92%}
+ .hero-wordmark{font-size:clamp(48px,13vw,68px)}
+ .hero-persian{font-size:30px}
+ .hero-identity h1{font-size:23px}
+ .hero-identity p{font-size:13px}
+ .hero-bottom{bottom:13px;gap:8px}
+ .domain-card{height:82px}
+ .latest-section{padding:34px 4%}
+ .section-title h2{font-size:22px}
+ .article-grid{grid-template-columns:1fr;gap:12px}
+ .article-card{display:grid;grid-template-columns:38% 1fr}
+ .article-image{height:100%;min-height:118px}
+ .article-info{display:flex;flex-direction:column;justify-content:center}
+ .article-info h3{font-size:12px}
+ .fields-strip{padding:60px 5%}
+ .section-heading h2{font-size:23px}
+ .field-pills{gap:8px}
+ .field-pills a{font-size:11px;padding:8px 13px}
+ .knowledge-section{padding:68px 8%}
+ .knowledge-section h2{font-size:37px}
+ .knowledge-mark{font-size:110px}
+ .contact-section{padding:48px 7%;align-items:flex-start;flex-direction:column}
+ .contact-section h2{font-size:25px}
+ .site-footer{flex-wrap:wrap}
+}
