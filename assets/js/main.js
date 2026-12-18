@@ -148,3 +148,80 @@ document.querySelector("#unit-form")?.addEventListener("submit",event=>{
   if(!Number.isFinite(result)){showResult("unit-result","نتیجه قابل محاسبه نیست؛ ورودی را بررسی کنید.");return;}
   showResult("unit-result",`<strong>نتیجه: ${fmt(result,6)} ${conversion.unit}</strong>`);
 });
+
+
+// WGS 84 / UTM conversions (Transverse Mercator, EPSG method 9807 series)
+const WGS84_A=6378137;
+const WGS84_F=1/298.257223563;
+const WGS84_E2=WGS84_F*(2-WGS84_F);
+const UTM_K0=0.9996;
+const DEG=Math.PI/180;
+function utmZoneFor(lat,lon){
+  let zone=Math.min(60,Math.floor((lon+180)/6)+1);
+  // Standard UTM special zones for Norway and Svalbard.
+  if(lat>=56&&lat<64&&lon>=3&&lon<12)zone=32;
+  if(lat>=72&&lat<=84){
+    if(lon>=0&&lon<9)zone=31;
+    else if(lon>=9&&lon<21)zone=33;
+    else if(lon>=21&&lon<33)zone=35;
+    else if(lon>=33&&lon<42)zone=37;
+  }
+  return zone;
+}
+function geographicToUtm(latitude,longitude){
+  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||latitude< -80||latitude>84||longitude< -180||longitude>180)throw new Error("عرض باید بین ۸۰- تا ۸۴ و طول بین ۱۸۰- تا ۱۸۰ درجه باشد.");
+  const lat=latitude*DEG,lon=longitude*DEG,zone=utmZoneFor(latitude,longitude);
+  const lon0=((zone-1)*6-180+3)*DEG;
+  const ep2=WGS84_E2/(1-WGS84_E2),sinLat=Math.sin(lat),cosLat=Math.cos(lat),tanLat=Math.tan(lat);
+  const N=WGS84_A/Math.sqrt(1-WGS84_E2*sinLat*sinLat);
+  const T=tanLat*tanLat,C=ep2*cosLat*cosLat,A=cosLat*(lon-lon0);
+  const e4=WGS84_E2*WGS84_E2,e6=e4*WGS84_E2;
+  const M=WGS84_A*((1-WGS84_E2/4-3*e4/64-5*e6/256)*lat-(3*WGS84_E2/8+3*e4/32+45*e6/1024)*Math.sin(2*lat)+(15*e4/256+45*e6/1024)*Math.sin(4*lat)-(35*e6/3072)*Math.sin(6*lat));
+  const easting=500000+UTM_K0*N*(A+(1-T+C)*Math.pow(A,3)/6+(5-18*T+T*T+72*C-58*ep2)*Math.pow(A,5)/120);
+  let northing=UTM_K0*(M+N*tanLat*(A*A/2+(5-T+9*C+4*C*C)*Math.pow(A,4)/24+(61-58*T+T*T+600*C-330*ep2)*Math.pow(A,6)/720));
+  const hemisphere=latitude>=0?"N":"S";
+  if(latitude<0)northing+=10000000;
+  return {easting,northing,zone,hemisphere,centralMeridian:(zone-1)*6-180+3};
+}
+function utmToGeographic(easting,northing,zone,hemisphere){
+  if(!Number.isFinite(easting)||!Number.isFinite(northing)||!Number.isInteger(zone)||zone<1||zone>60||!["N","S"].includes(hemisphere))throw new Error("زون باید عدد صحیح ۱ تا ۶۰ و نیم‌کره N یا S باشد.");
+  if(easting<100000||easting>900000||northing<0||northing>10000000)throw new Error("مقادیر E یا N خارج از بازه معمول مختصات UTM هستند؛ واحد و ورودی را کنترل کنید.");
+  const x=easting-500000,y=northing-(hemisphere==="S"?10000000:0);
+  const ep2=WGS84_E2/(1-WGS84_E2),e1=(1-Math.sqrt(1-WGS84_E2))/(1+Math.sqrt(1-WGS84_E2));
+  const M=y/UTM_K0,mu=M/(WGS84_A*(1-WGS84_E2/4-3*Math.pow(WGS84_E2,2)/64-5*Math.pow(WGS84_E2,3)/256));
+  const phi1=mu+(3*e1/2-27*Math.pow(e1,3)/32)*Math.sin(2*mu)+(21*e1*e1/16-55*Math.pow(e1,4)/32)*Math.sin(4*mu)+(151*Math.pow(e1,3)/96)*Math.sin(6*mu)+(1097*Math.pow(e1,4)/512)*Math.sin(8*mu);
+  const sin1=Math.sin(phi1),cos1=Math.cos(phi1),tan1=Math.tan(phi1);
+  const N1=WGS84_A/Math.sqrt(1-WGS84_E2*sin1*sin1);
+  const R1=WGS84_A*(1-WGS84_E2)/Math.pow(1-WGS84_E2*sin1*sin1,1.5);
+  const T1=tan1*tan1,C1=ep2*cos1*cos1,D=x/(N1*UTM_K0);
+  const latitude=phi1-(N1*tan1/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*Math.pow(D,4)/24+(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*Math.pow(D,6)/720);
+  const longitude0=((zone-1)*6-180+3)*DEG;
+  const longitude=longitude0+(D-(1+2*T1+C1)*Math.pow(D,3)/6+(5-2*C1+28*T1-3*C1*C1+8*ep2+24*T1*T1)*Math.pow(D,5)/120)/cos1;
+  const latDeg=latitude/DEG,lonDeg=longitude/DEG;
+  if(latDeg< -80.0001||latDeg>84.0001||lonDeg< -180.0001||lonDeg>180.0001)throw new Error("مختصات تبدیل‌شده بیرون از محدوده UTM است؛ زون و نیم‌کره را بررسی کنید.");
+  return {latitude:latDeg,longitude:lonDeg};
+}
+document.querySelector("#geo-utm-form")?.addEventListener("submit",event=>{
+  event.preventDefault();
+  try{
+    const lat=toNumber(document.querySelector("#geo-lat").value),lon=toNumber(document.querySelector("#geo-lon").value);
+    const result=geographicToUtm(lat,lon);
+    showResult("geo-utm-result",`<strong>زون ${result.zone}${result.hemisphere}</strong><br>E = ${fmt(result.easting,3)} متر<br>N = ${fmt(result.northing,3)} متر<br>نصف‌النهار مرکزی: ${fmt(result.centralMeridian,0)}°<br><button type="button" class="tool-copy" data-copy-text="${result.easting.toFixed(3)}, ${result.northing.toFixed(3)}, ${result.zone}${result.hemisphere}">کپی مختصات UTM</button>`);
+  }catch(error){showResult("geo-utm-result",`<strong>خطا:</strong> ${error.message}`);}
+});
+document.querySelector("#utm-geo-form")?.addEventListener("submit",event=>{
+  event.preventDefault();
+  try{
+    const zone=toNumber(document.querySelector("#utm-zone").value),hemisphere=document.querySelector("#utm-hemisphere").value;
+    const e=toNumber(document.querySelector("#utm-easting").value),n=toNumber(document.querySelector("#utm-northing").value);
+    const result=utmToGeographic(e,n,zone,hemisphere);
+    showResult("utm-geo-result",`<strong>مختصات جغرافیایی</strong><br>عرض: ${fmt(result.latitude,8)}°<br>طول: ${fmt(result.longitude,8)}°<br>سیستم: WGS84 / UTM Zone ${zone}${hemisphere}<br><button type="button" class="tool-copy" data-copy-text="${result.latitude.toFixed(8)}, ${result.longitude.toFixed(8)}">کپی مختصات جغرافیایی</button>`);
+  }catch(error){showResult("utm-geo-result",`<strong>خطا:</strong> ${error.message}`);}
+});
+document.addEventListener("click",event=>{
+  const button=event.target.closest("[data-copy-text]");
+  if(!button)return;
+  const value=button.getAttribute("data-copy-text");
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>{button.textContent="کپی شد";}).catch(()=>{button.textContent="کپی خودکار در دسترس نیست";});}
+  else{button.textContent="کپی خودکار در دسترس نیست";}
+});
