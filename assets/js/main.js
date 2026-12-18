@@ -225,3 +225,45 @@ document.addEventListener("click",event=>{
   if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>{button.textContent="کپی شد";}).catch(()=>{button.textContent="کپی خودکار در دسترس نیست";});}
   else{button.textContent="کپی خودکار در دسترس نیست";}
 });
+
+
+// Earthwork quantities: average end-area series and prismoidal interval
+function parseEarthworkRows(raw,columns){
+  const rows=raw.trim().split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>line.split(/[;,\t ]+/).map(toNumber));
+  if(rows.length<2||rows.some(row=>row.length!==columns||row.some(v=>!Number.isFinite(v))))throw new Error("حداقل دو سطر کامل با تعداد ستون‌های درست وارد کنید؛ جداکننده ستون‌ها ویرگول باشد.");
+  return rows;
+}
+function averageEndArea(a1,a2,length){return ((a1+a2)/2)*length;}
+function prismoidalVolume(a1,am,a2,length){return (length/6)*(a1+4*am+a2);}
+document.querySelector("#earthwork-series-form")?.addEventListener("submit",event=>{
+  event.preventDefault();
+  const resultNode=document.querySelector("#earthwork-series-result");
+  const tableNode=document.querySelector("#earthwork-table-wrap");
+  try{
+    const rows=parseEarthworkRows(document.querySelector("#earthwork-sections").value,3);
+    if(rows.some(row=>row[1]<0||row[2]<0))throw new Error("مساحت‌ها نمی‌توانند منفی باشند.");
+    for(let i=1;i<rows.length;i++)if(rows[i][0]<=rows[i-1][0])throw new Error("کیلومتراژ مقاطع باید به ترتیب افزایشی و بدون تکرار باشد.");
+    let cut=0,fill=0;
+    const detail=rows.slice(1).map((row,i)=>{
+      const prev=rows[i],length=row[0]-prev[0];
+      const cutV=averageEndArea(prev[1],row[1],length),fillV=averageEndArea(prev[2],row[2],length);
+      cut+=cutV;fill+=fillV;
+      return {from:prev[0],to:row[0],length,cutV,fillV};
+    });
+    const tableRows=detail.map(item=>`<tr><td>${fmt(item.from,2)} تا ${fmt(item.to,2)}</td><td>${fmt(item.length,2)}</td><td>${fmt(item.cutV,3)}</td><td>${fmt(item.fillV,3)}</td></tr>`).join("");
+    tableNode.hidden=false;
+    tableNode.innerHTML=`<table class="earthwork-table"><thead><tr><th>بازه کیلومتراژ (متر)</th><th>طول</th><th>خاکبرداری (م³)</th><th>خاکریزی (م³)</th></tr></thead><tbody>${tableRows}</tbody></table>`;
+    resultNode.innerHTML=`<strong>خاکبرداری کل: ${fmt(cut,3)} مترمکعب</strong><br><strong>خاکریزی کل: ${fmt(fill,3)} مترمکعب</strong><br>اختلاف حجمی (خاکبرداری منهای خاکریزی): ${fmt(cut-fill,3)} مترمکعب<br>تعداد بازه‌های محاسبه‌شده: ${fmt(detail.length,0)}`;
+  }catch(error){tableNode.hidden=true;tableNode.innerHTML="";resultNode.innerHTML=`<strong>خطا:</strong> ${error.message}`;}
+});
+document.querySelector("#earthwork-prismoid-form")?.addEventListener("submit",event=>{
+  event.preventDefault();
+  const ids=["prism-length","cut-a1","cut-am","cut-a2","fill-a1","fill-am","fill-a2"];
+  const values=ids.map(id=>toNumber(document.getElementById(id).value));
+  if(values.some(v=>!Number.isFinite(v))||values[0]<=0||values.slice(1).some(v=>v<0)){
+    showResult("earthwork-prismoid-result","<strong>ورودی نامعتبر است.</strong><br>طول باید مثبت و همه مساحت‌ها صفر یا مثبت باشند.");return;
+  }
+  const [length,ca1,cam,ca2,fa1,fam,fa2]=values;
+  const cut=prismoidalVolume(ca1,cam,ca2,length),fill=prismoidalVolume(fa1,fam,fa2,length);
+  showResult("earthwork-prismoid-result",`<strong>حجم منشوری خاکبرداری: ${fmt(cut,3)} مترمکعب</strong><br><strong>حجم منشوری خاکریزی: ${fmt(fill,3)} مترمکعب</strong><br>اختلاف حجمی (خاکبرداری منهای خاکریزی): ${fmt(cut-fill,3)} مترمکعب`);
+});
